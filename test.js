@@ -314,6 +314,12 @@ test('throws on invalid concurrency argument', t => {
 	});
 
 	t.throws(() => {
+		pLimit(null);
+	}, {
+		message: 'Expected `concurrency` to be a number from 1 and up',
+	});
+
+	t.throws(() => {
 		pLimit({});
 	});
 

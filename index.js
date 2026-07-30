@@ -3,7 +3,7 @@ import Queue from 'yocto-queue';
 export default function pLimit(concurrency) {
 	let rejectOnClear = false;
 
-	if (typeof concurrency === 'object') {
+	if (typeof concurrency === 'object' && concurrency !== null) {
 		({concurrency, rejectOnClear = false} = concurrency);
 	}
 
